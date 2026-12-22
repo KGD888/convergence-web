@@ -8,32 +8,32 @@ window.CONVERGENCE_DATA = {
     {
       name: "Port Oryn",
       tag: "SAFE HUB // OCF CAPITAL",
-      xPct: 48,
-      yPct: 52,
+      xPct: 36.7,
+      yPct: 45.9,
       thumb: "assets/thumbs/port-oryn.jpg",
       desc: "Primary OCF colonial spaceport, Phase Relay transit alcove, Reset Terminal, and safe-zone trade concourse."
     },
     {
       name: "The Gravitational Rift",
       tag: "EXTREME HAZARD // MOON SHADOW",
-      xPct: 64,
-      yPct: 34,
+      xPct: 10.5,
+      yPct: 67.6,
       thumb: "assets/thumbs/rift.jpg",
       desc: "Directly beneath the shattered moon. One of only two Gold & Platinum deposits—plagued by continuous hull-damaging lightning and Eye of the Storm battles."
     },
     {
       name: "Mount Ashen",
       tag: "VOLCANIC CRATER // LETHAL RADIATION",
-      xPct: 31,
-      yPct: 28,
+      xPct: 28.7,
+      yPct: 36.6,
       thumb: "assets/thumbs/mount-ashen.jpg",
       desc: "Active volcanic ash plume and lethal suit radiation. Closed cockpits and heavy cooling are mandatory to mine its rare Gold & Platinum veins."
     },
     {
       name: "Ironbowl Dunes",
       tag: "GLADIATOR ARENA // CREDITS-STAKED",
-      xPct: 72,
-      yPct: 66,
+      xPct: 76.3,
+      yPct: 69.4,
       thumb: "assets/thumbs/ironbowl.jpg",
       desc: "Enter from anywhere on Oryndis. Hulls snapshotted on entry—stake Space Credits and a 30% Supply Stake instead of risking your ship."
     },
@@ -48,10 +48,42 @@ window.CONVERGENCE_DATA = {
     {
       name: "Rusthaven City",
       tag: "RUINED METROPOLIS // COMBINED ARMS",
-      xPct: 24,
-      yPct: 63,
+      xPct: 94.4,
+      yPct: 52.4,
       thumb: "assets/thumbs/rusthaven.jpg",
       desc: "Pre-Collapse skyscrapers and ruined highways built for heavy desert rovers and combined-arms street warfare."
+    },
+    {
+      name: "Frostspire Outpost",
+      tag: "POLAR CAPS // ICE INDUSTRY",
+      xPct: 37.2,
+      yPct: 88.1,
+      thumb: "assets/thumbs/frostspire.jpg",
+      desc: "A great towering industrial outpost, built to shelter ice miners and provide H2 supplies across the planet."
+    },
+    {
+      name: "Urban Lockdown",
+      tag: "INFANTRY // LOW STAKES",
+      xPct: 45.6,
+      yPct: 37.1,
+      thumb: "assets/thumbs/lockdown.jpg",
+      desc: "No-stakes infantry-only urban firefight, prove your worth and earn some early credits."
+    },
+    {
+      name: "Canyon Raceway",
+      tag: "RACING // AERIAL",
+      xPct: 19.4,
+      yPct: 59.0,
+      thumb: "assets/thumbs/canyon.jpg",
+      desc: "high-speed flight through deep canyons, rewarding agile fighters with sharp braking and high thrust-to-weight."
+    },
+    {
+      name: "Dune Rally",
+      tag: "RACING // ROVERS",
+      xPct: 14.3,
+      yPct: 18.5,
+      thumb: "assets/thumbs/dunes.jpg",
+      desc: "Cross-country wheeled rover rally across massive sand dunes, salt flats, and rocky passes."
     }
   ],
 
