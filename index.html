@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONVERGENCE // Oryndis Frontier Command</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="dust-grain"></div>
+
+  <header class="top-nav">
+    <div class="brand-lockup">
+      <span class="brand-badge">VANDAR // NET</span>
+      <span class="brand-title">CONVERGENCE</span>
+    </div>
+    <nav class="nav-links" id="navLinks">
+      <button class="nav-btn active" data-tab="home">01 // FRONTIER</button>
+      <button class="nav-btn" data-tab="map">02 // ORYNDIS ATLAS</button>
+      <button class="nav-btn" data-tab="heat">03 // THERMAL LAB</button>
+      <button class="nav-btn" data-tab="manual">04 // FIELD MANUAL</button>
+      <button class="nav-btn" data-tab="live">05 // VANDAR LIVE</button>
+    </nav>
+    <div class="nav-actions">
+      <button class="copy-ip-btn" id="copyIpBtn" title="Copy Direct Connect Address">
+        <span class="pulse-dot"></span>
+        <span id="serverIpLabel">SERVER IP: PENDING</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="tab-home" class="tab-panel active">
+    <section class="hero-section">
+      <video class="hero-video" autoplay muted loop playsinline>
+        <source src="assets/hero-bg.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-vignette"></div>
+
+      <div class="hero-content">
+        <div class="telemetry-kicker">// SECTOR 04 • ORYNDIS &amp; THE SHATTERED MOON</div>
+        <h1 class="hero-title">SURVIVE THE DUST.<br><span class="rust-accent">CLAIM THE RIFT.</span></h1>
+        <p class="hero-lead">
+          A ground-up custom Space Engineers frontier set across the scorched deserts of Oryndis beneath a fractured moon.
+          Master thermal weapon management, build heavy desert crawlers, stake credits in the Ironbowl Arena, and experience an efficient custom server engine featuring reactive AI, live Vandar News, and consequence-driven law.
+        </p>
+
+        <div class="hero-cta-row">
+          <button class="btn-primary" data-jump-dossier="starter-guide">NEW PROSPECTOR GUIDE</button>
+          <button class="btn-secondary" data-jump-dossier="system-lore">VANDAR &amp; ORYNDIS LORE</button>
+          <button class="btn-secondary" data-jump="live">VANDAR LIVE TELEMETRY</button>
+          <a class="btn-discord" id="discordLinkBtn" href="#" target="_blank" rel="noopener">DISCORD // LINK PENDING</a>
+        </div>
+
+        <div class="sliding-grid">
+          <div class="slide-bar-card" data-jump-dossier="system-lore">
+            <div class="slide-bar-inner">
+              <span class="slide-tag">CODEX-01 // CHRONICLES</span>
+              <h3>VANDAR &amp; ORYNDIS LORE</h3>
+              <p>The fracturing of the moon, the scorched desert exodus, and the cold war between OCF and VIS.</p>
+            </div>
+          </div>
+
+          <div class="slide-bar-card" data-jump-dossier="server-features">
+            <div class="slide-bar-inner">
+              <span class="slide-tag">CODEX-02 // LIVING FRONTIER</span>
+              <h3>SERVER FEATURES &amp; HOOK LOOP</h3>
+              <p>Custom server-side events, reactive AI radio chatter, live Vandar News, and interlocking leaderboards.</p>
+            </div>
+          </div>
+
+          <div class="slide-bar-card" data-jump-dossier="starter-guide">
+            <div class="slide-bar-inner">
+              <span class="slide-tag">CODEX-03 // ORIENTATION</span>
+              <h3>NEW PROSPECTOR &amp; HOW IT WORKS</h3>
+              <p>Step-by-step path from arriving at Port Oryn to Vandar Legend, plus the interactive Hull Balance Hexagon.</p>
+            </div>
+          </div>
+
+          <div class="slide-bar-card" data-jump-dossier="combat-rebalance">
+            <div class="slide-bar-inner">
+              <span class="slide-tag">CODEX-04 // BALLISTICS</span>
+              <h3>WEAPONS &amp; RANGE VISUALIZER</h3>
+              <p>Compare weapon range cones, distance damage drop-off, and multi-turret thermal loadouts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main id="tab-map" class="tab-panel">
+    <section class="section-wrap">
+      <div class="kinetic-header">
+        <div class="kinetic-bar">
+          <span class="k-code">ATLAS // TOPOGRAPHY</span>
+          <h2>ORYNDIS SURFACE &amp; RIFT SECTORS</h2>
+        </div>
+        <div class="map-toolbar">
+          <label class="picker-toggle">
+            <input type="checkbox" id="pinPickerToggle" />
+            <span>ADMIN PIN PICKER (CLICK MAP TO COPY % COORDS)</span>
+          </label>
+          <span id="pickerReadout" class="mono-pill">HOVER A MARKER FOR INTEL</span>
+        </div>
+      </div>
+
+      <div class="map-stage" id="mapStage">
+        <img id="planetMapImg" src="assets/oryndis-map.jpg" alt="Oryndis Top-Down Map" onerror="this.style.display='none'; document.getElementById('mapFallbackGrid').style.display='flex';" />
+        <div id="mapFallbackGrid" class="map-fallback">
+          <div class="radar-ring r1"></div>
+          <div class="radar-ring r2"></div>
+          <div class="radar-ring r3"></div>
+          <p class="fallback-note">PLACE YOUR TOP-DOWN MAP AT <code>assets/oryndis-map.jpg</code><br>MARKERS BELOW ARE LIVE &amp; INTERACTIVE</p>
+        </div>
+        <div id="mapMarkersLayer" class="markers-layer"></div>
+      </div>
+    </section>
+  </main>
+  <main id="tab-heat" class="tab-panel">
+    <section class="section-wrap">
+      <div class="kinetic-header">
+        <div class="kinetic-bar">
+          <span class="k-code">THERMAL // DIAGNOSTICS</span>
+          <h2>GRID HEAT &amp; COOLING SIMULATOR</h2>
+        </div>
+      </div>
+
+      <div class="heat-lab-grid" style="margin-bottom: 1.75rem;">
+        <div class="rust-card">
+          <h3 class="card-title">1. HULL &amp; PROPULSION PARAMETERS</h3>
+          <div class="form-row">
+            <label>Grid Scale</label>
+            <select id="hlGridScale">
+              <option value="Large">Large Grid (100 HU/MW | 0.017 Cold Xfer/kg)</option>
+              <option value="Small" selected>Small Grid (40 HU/MW | 0.025 Cold Xfer/kg)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Dry Mass (kg): <strong id="hlMassVal">45,000 kg</strong></label>
+            <input type="range" id="hlMass" min="2000" max="2500000" step="1000" value="45000" />
+          </div>
+          <div class="form-row">
+            <label>Electrical Load (MW): <strong id="hlElecVal">4.0 MW</strong></label>
+            <input type="range" id="hlElec" min="0" max="150" step="0.5" value="4" />
+          </div>
+          <div class="form-row">
+            <label>Active Hydrogen Thrusters (Small / Large)</label>
+            <div class="dual-input">
+              <input type="number" id="hlSmallH2" min="0" max="80" value="6" />
+              <input type="number" id="hlLargeH2" min="0" max="40" value="1" />
+            </div>
+          </div>
+          <div class="form-row">
+            <label>Heat Vents (1,300/s L | 300/s S) &amp; Cooling</label>
+            <div class="dual-input">
+              <input type="number" id="hlVents" min="0" max="40" value="2" />
+              <select id="hlCoolActive">
+                <option value="1" selected>Active Cooling ON (Shift+C)</option>
+                <option value="0">Active Cooling OFF</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="rust-card">
+          <h3 class="card-title">2. SUSTAINED WEAPON SALVO LOAD</h3>
+          <div class="form-row">
+            <label>Gatling / Autocannon Mounts</label>
+            <input type="number" id="hlWepGat" min="0" max="40" value="4" />
+          </div>
+          <div class="form-row">
+            <label>Assault Cannons (Medium Calibre)</label>
+            <input type="number" id="hlWepAss" min="0" max="30" value="2" />
+          </div>
+          <div class="form-row">
+            <label>Artillery / Rocket Launchers</label>
+            <input type="number" id="hlWepArt" min="0" max="24" value="0" />
+          </div>
+          <div class="form-row">
+            <label>Railguns / Warfare Torpedoes</label>
+            <input type="number" id="hlWepRail" min="0" max="16" value="0" />
+          </div>
+          <p class="muted-note">Synced directly with live server thermal values.</p>
+        </div>
+
+        <div class="rust-card telemetry-output">
+          <h3 class="card-title">3. LIVE TELEMETRY READOUT</h3>
+
+          <div class="meter-block">
+            <div class="meter-hdr"><span>THERMAL BALANCE</span><strong id="outNetHeat">+0 /s</strong></div>
+            <div class="meter-track"><div id="barNetHeat" class="meter-fill fill-amber" style="width: 30%;"></div></div>
+            <small id="outCoolBreakdown">Passive: -7.5/s | Vents: -400/s</small>
+          </div>
+
+          <div class="meter-block">
+            <div class="meter-hdr"><span>HULL HEAT CAPACITY</span><strong id="outCapTotal">45,000</strong></div>
+            <div class="meter-track"><div id="barOverheat" class="meter-fill fill-red" style="width: 20%;"></div></div>
+            <small id="outTimeToOverheat">SUSTAINED FIRE: INDEFINITE</small>
+          </div>
+
+          <div class="meter-block">
+            <div class="meter-hdr"><span>WEAPON TRANSFER RATE (COLD MAX)</span><strong id="outXferStatus">1,800 /s</strong></div>
+            <div class="meter-track"><div id="barXfer" class="meter-fill fill-cyan" style="width: 25%;"></div></div>
+            <small id="outXferDetail">Capacitors Unlocked (Below 2.0x Overload)</small>
+          </div>
+        </div>
+      </div>
+
+      <div id="embeddedThermalGuideWrap"></div>
+    </section>
+  </main>
+
+  <main id="tab-manual" class="tab-panel">
+    <section class="section-wrap">
+      <div id="manualOverviewWrap">
+        <div class="kinetic-header">
+          <div class="kinetic-bar">
+            <span class="k-code">DATABASE // CODEX</span>
+            <h2>CONVERGENCE SYSTEMS &amp; FIELD MANUAL</h2>
+          </div>
+          <input type="text" id="manualSearch" class="search-box" placeholder="Search lore, weapons, speed, commands, LCD tags..." />
+        </div>
+
+        <div class="subtab-bar" id="manualFilters">
+          <button class="sub-btn active" data-cat="all">ALL CODEX PAGES (15)</button>
+          <button class="sub-btn" data-cat="starter">LORE, STARTER &amp; MISC</button>
+          <button class="sub-btn" data-cat="combat">COMBAT, HEAT &amp; SPEED</button>
+          <button class="sub-btn" data-cat="events">ARENA, KOTH, RACES &amp; LAW</button>
+          <button class="sub-btn" data-cat="commands">COMMANDS, LCDS &amp; AUTO-INV</button>
+        </div>
+
+        <div id="manualCardsContainer" class="manual-grid"></div>
+      </div>
+
+      <div id="manualDetailWrap" class="detail-view" style="display: none;">
+        <div class="detail-topbar">
+          <button id="backToManualBtn" class="btn-secondary">← BACK TO FIELD MANUAL</button>
+          <div id="detailSiblingPills" class="sibling-pills"></div>
+        </div>
+        <div id="manualDetailContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <main id="tab-live" class="tab-panel">
+    <section class="section-wrap">
+      <div class="kinetic-header">
+        <div class="kinetic-bar">
+          <span class="k-code">TELEMETRY // LIVE UPLINK</span>
+          <h2>VANDAR LIVE NEWS, LEADERBOARDS &amp; EVENTS</h2>
+        </div>
+        <span id="liveFeedStatusBadge" class="mono-pill">UPLINK: STANDBY (SAMPLE TELEMETRY)</span>
+      </div>
+
+      <div class="news-ticker-bar">
+        <span class="ticker-badge">VANDAR DISPATCH</span>
+        <div id="liveNewsTickerText" class="ticker-text">Loading Vandar Frontier telemetry wire...</div>
+      </div>
+
+      <div id="liveEventBanner" class="loadout-summary-strip" style="margin-bottom: 1.1rem;"></div>
+      <div id="liveGlobalMetrics" class="loadout-summary-strip" style="margin-bottom: 1.25rem;"></div>
+
+      <div class="dossier-two-col">
+        <div class="rust-card">
+          <h3 class="card-title">30-DAY APEX CHAMPIONSHIP TOP 10</h3>
+          <div id="liveApexTableWrap"></div>
+        </div>
+        <div class="rust-card">
+          <h3 class="card-title">TOP 5 FACTIONS (BY APEX SCORE)</h3>
+          <div id="liveFactionTableWrap"></div>
+        </div>
+      </div>
+
+      <div class="dossier-two-col">
+        <div class="rust-card">
+          <h3 class="card-title">TOP 5 PILOTS BY KILL / DEATH RATIO</h3>
+          <div id="liveKdTableWrap"></div>
+        </div>
+        <div class="rust-card">
+          <h3 class="card-title">TOP GRIDS BY COMBAT DAMAGE DEALT</h3>
+          <div id="liveGridDmgTableWrap"></div>
+        </div>
+      </div>
+
+      <div class="dossier-two-col">
+        <div class="rust-card">
+          <h3 class="card-title">VANDAR COMMAND WIRE (RECENT EVENTS &amp; KILLS)</h3>
+          <ul id="liveCommandWireList" class="code-list"></ul>
+        </div>
+        <div class="rust-card">
+          <h3 class="card-title">ACTIVE OUTLAW WARRANTS &amp; TRACK RECORDS</h3>
+          <div id="liveOutlawTableWrap" style="margin-bottom: 1rem;"></div>
+          <div id="liveEconomyTableWrap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>CONVERGENCE FRONTIER NETWORK // ORYNDIS TELEMETRY</span>
+    <span>ALL BALANCE NUMBERS SYNCED FROM SERVER CONFIG</span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
