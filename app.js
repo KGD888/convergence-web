@@ -25,12 +25,29 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 2. Main Tab Navigation
+  // 2. Main Tab Navigation & Mobile Dropdown
+  const topNav = document.getElementById("topNav");
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  const mobileMenuLabel = document.getElementById("mobileMenuLabel");
   const navBtns = document.querySelectorAll(".nav-btn");
   const panels = document.querySelectorAll(".tab-panel");
+
+  function setMobileMenuOpen(open) {
+    if (!topNav || !mobileMenuBtn) return;
+    topNav.classList.toggle("menu-open", open);
+    mobileMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (mobileMenuLabel) mobileMenuLabel.textContent = open ? "CLOSE" : "MENU";
+  }
+
+  mobileMenuBtn?.addEventListener("click", () => {
+    const isOpen = topNav?.classList.contains("menu-open");
+    setMobileMenuOpen(!isOpen);
+  });
+
   function switchTab(tabId) {
     navBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
     panels.forEach(p => p.classList.toggle("active", p.id === `tab-${tabId}`));
+    setMobileMenuOpen(false);
     if (tabId === "manual") showManualOverview();
   }
   navBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
@@ -43,7 +60,6 @@ document.addEventListener("DOMContentLoaded", () => {
       openDossier(node.dataset.jumpDossier);
     });
   });
-
   // 3. Interactive Planet Map & Admin Pin Picker
   const markersLayer = document.getElementById("mapMarkersLayer");
   const mapStage = document.getElementById("mapStage");
@@ -82,6 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
       pickerReadout.textContent = `COPIED: ${snippet}`;
     });
   }
+
   // 4. Live Thermal Heat Simulator
   const hlInputs = ["hlGridScale", "hlMass", "hlElec", "hlSmallH2", "hlLargeH2", "hlVents", "hlCoolActive", "hlWepGat", "hlWepAss", "hlWepArt", "hlWepRail"];
   function recalcHeat() {
@@ -141,8 +158,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   hlInputs.forEach(id => document.getElementById(id)?.addEventListener("input", recalcHeat));
   recalcHeat();
-
-  // 5. 6-Axis Hull Balance Hexagon (Starter Guide Interactive Diagram)
+  // 5. 6-Axis Hull Balance Hexagon
   function createHexBalancerNode() {
     const box = el("div", "dossier-visual-box");
     box.appendChild(el("h4", "", "// INTERACTIVE 6-AXIS HULL BALANCE HEXAGON (DRAG SLIDERS OR CLICK PRESETS)"));
@@ -227,7 +243,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const wepCtrl = makeSlider("Weapon Damage Loadout", 45);
     const armCtrl = makeSlider("Protection & Armor Plating", 50);
     const propCtrl = makeSlider("Propulsion Tuning", 55);
-
     const modeRow = el("div", "form-row");
     modeRow.appendChild(el("label", "", "Chassis Drivetrain"));
     const modeSel = el("select");
@@ -314,8 +329,7 @@ document.addEventListener("DOMContentLoaded", () => {
     grid.appendChild(canvasWrap); grid.appendChild(ctrlCol); box.appendChild(grid);
     return box;
   }
-
-  // 6. Visual Range Envelope & Tactical Battlefield Comparator + 11-Weapon Loadout Configurator
+  // 6. Visual Range Envelope & Tactical Battlefield Comparator
   function computeDropoffScalar(dist, maxRange) {
     if (dist > maxRange) return 0;
     const ratio = dist / maxRange;
@@ -377,7 +391,8 @@ document.addEventListener("DOMContentLoaded", () => {
     svg.setAttribute("height", "205");
 
     const x0 = 60, xMax = 700, spanW = xMax - x0;
-    [0, 750, 1500, 2250, 3000].forEach(m => {
+    const rangeTicks = new Array(0, 750, 1500, 2250, 3000);
+    rangeTicks.forEach(m => {
       const gx = x0 + (m / 3000) * spanW;
       const gl = document.createElementNS(svgNs, "line");
       gl.setAttribute("x1", String(gx)); gl.setAttribute("y1", "36");
@@ -392,7 +407,6 @@ document.addEventListener("DOMContentLoaded", () => {
       gt.textContent = `${m}m`;
       svg.appendChild(gt);
     });
-
     const coneL = document.createElementNS(svgNs, "polygon");
     coneL.setAttribute("fill", "rgba(92, 225, 230, 0.16)");
     coneL.setAttribute("stroke", "#5ce1e6"); coneL.setAttribute("stroke-dasharray", "4 3");
@@ -426,6 +440,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const shotR = document.createElementNS(svgNs, "line");
     shotR.setAttribute("stroke", "#f08844"); shotR.setAttribute("stroke-width", "3");
     svg.appendChild(shotR);
+
     function makeSvgTxt(x, y, anchor, fill, size) {
       const t = document.createElementNS(svgNs, "text");
       t.setAttribute("x", String(x)); t.setAttribute("y", String(y));
@@ -442,8 +457,8 @@ document.addEventListener("DOMContentLoaded", () => {
     function refreshDuel(pulse) {
       const dist = parseFloat(localSlider.value) || 0;
       midVal.textContent = `${dist.toLocaleString()} m`;
-      const wL = weapons.find(x => x.id === leftSel.value) || weapons[0];
-      const wR = weapons.find(x => x.id === rightSel.value) || weapons[0];
+      const wL = weapons.find(x => x.id === leftSel.value) || weapons.at(0);
+      const wR = weapons.find(x => x.id === rightSel.value) || weapons.at(0);
 
       const rx = x0 + (dist / 3000) * spanW;
       rightShip.setAttribute("points", `${rx + 24},118 ${rx - 14},130 ${rx + 24},142 ${rx + 14},130`);
@@ -493,7 +508,6 @@ document.addEventListener("DOMContentLoaded", () => {
     refreshDuel(false);
     return arena;
   }
-
   function createBallisticsVisualizerNode() {
     const box = el("div", "dossier-visual-box");
     const weapons = data.weaponsDatabase || [];
@@ -548,7 +562,6 @@ document.addEventListener("DOMContentLoaded", () => {
       rowRefs.push({ w, rFill, rCurs, rTxt, rDps, qtyInput });
     });
     box.appendChild(listWrap);
-
     const summary = el("div", "loadout-summary-strip");
     function makeKpi(labelText, initVal, color) {
       const k = el("div", "ls-kpi"); k.appendChild(el("small", "", labelText));
@@ -602,8 +615,6 @@ document.addEventListener("DOMContentLoaded", () => {
     updateVisualizer();
     return box;
   }
-
-
   // 7. Interactive Relative Speed, Mass-Proportional Drag & Coasting Simulator
   function createSpeedVisualizerNode() {
     const box = el("div", "dossier-visual-box");
@@ -676,7 +687,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const kDrag = 25.0;
       const speedFrac = Math.min(0.96, Math.sqrt(accelMs2 / kDrag));
       const topSpeed = cruise + (hardCap - cruise) * speedFrac;
-
       const target95 = cruise + (topSpeed - cruise) * 0.95;
       let v = cruise, tClimb = 0;
       const dt = 0.1;
@@ -719,20 +729,20 @@ document.addEventListener("DOMContentLoaded", () => {
     const preview = el("div", "hf-preview-pane");
 
     const bgImg = el("img", "hf-bg-img");
-    bgImg.src = features[0].bg || "";
-    bgImg.alt = features[0].title;
+    bgImg.src = features.at(0)?.bg || "";
+    bgImg.alt = features.at(0)?.title || "";
     bgImg.onerror = () => { bgImg.style.display = "none"; };
 
     const vignette = el("div", "hf-bg-vignette");
     const body = el("div", "hf-preview-body");
 
-    const pTag = el("span", "slide-tag", features[0].tag);
-    const pTitle = el("h3", "", features[0].title.toUpperCase());
+    const pTag = el("span", "slide-tag", features.at(0)?.tag || "");
+    const pTitle = el("h3", "", (features.at(0)?.title || "").toUpperCase());
     pTitle.style.fontFamily = "'Chakra Petch', sans-serif";
     pTitle.style.fontSize = "1.3rem";
     pTitle.style.color = "var(--rust-glow)";
     pTitle.style.margin = "0.25rem 0 0.6rem";
-    const pDesc = el("p", "", features[0].desc);
+    const pDesc = el("p", "", features.at(0)?.desc || "");
     pDesc.style.fontSize = "0.94rem";
     pDesc.style.color = "var(--sand-text)";
 
@@ -770,7 +780,6 @@ document.addEventListener("DOMContentLoaded", () => {
     grid.appendChild(preview);
     return grid;
   }
-
   function createStepTimelineNode(steps) {
     const grid = el("div", "step-timeline-grid");
     steps.forEach(s => {
@@ -837,7 +846,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     return null;
   }
-
   function createCopyRowNode(item) {
     const li = el("li", "code-row");
     const left = el("div");
@@ -892,10 +900,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     return twoCol;
   }
-
   function populateDossierInto(container, entry) {
     container.innerHTML = "";
-
     const hero = el("div", "dossier-hero");
     hero.appendChild(el("span", "slide-tag", entry.code || "SYSTEM DOSSIER"));
     hero.appendChild(el("h2", "", entry.title.toUpperCase()));
@@ -909,15 +915,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const diag = createDiagramBox(entry.visualType);
       if (diag) container.appendChild(diag);
     }
-    if (Array.isArray(entry.hoverFeatures) && entry.hoverFeatures.length > 0) {
-      container.appendChild(createHoverFeaturesNode(entry.hoverFeatures));
-    }
-    if (Array.isArray(entry.stepTimeline) && entry.stepTimeline.length > 0) {
-      container.appendChild(createStepTimelineNode(entry.stepTimeline));
-    }
-    if (Array.isArray(entry.eventGallery) && entry.eventGallery.length > 0) {
-      container.appendChild(createEventGalleryNode(entry.eventGallery));
-    }
+    if (Array.isArray(entry.hoverFeatures) && entry.hoverFeatures.length > 0) container.appendChild(createHoverFeaturesNode(entry.hoverFeatures));
+    if (Array.isArray(entry.stepTimeline) && entry.stepTimeline.length > 0) container.appendChild(createStepTimelineNode(entry.stepTimeline));
+    if (Array.isArray(entry.eventGallery) && entry.eventGallery.length > 0) container.appendChild(createEventGalleryNode(entry.eventGallery));
 
     if (entry.tableHeaders && entry.tableRows) {
       const wrap = el("div", "stat-table-wrap");
@@ -925,24 +925,17 @@ document.addEventListener("DOMContentLoaded", () => {
       const thead = el("thead");
       const trH = el("tr");
       entry.tableHeaders.forEach(h => trH.appendChild(el("th", "", h)));
-      thead.appendChild(trH);
-      tbl.appendChild(thead);
-
+      thead.appendChild(trH); tbl.appendChild(thead);
       const tbody = el("tbody");
       entry.tableRows.forEach(row => {
         const tr = el("tr");
         row.forEach((cell, idx) => tr.appendChild(el("td", idx >= 1 && idx <= 6 ? "mono" : "", cell)));
         tbody.appendChild(tr);
       });
-      tbl.appendChild(tbody);
-      wrap.appendChild(tbl);
-      container.appendChild(wrap);
+      tbl.appendChild(tbody); wrap.appendChild(tbl); container.appendChild(wrap);
     }
 
-    if (Array.isArray(entry.notes) && entry.notes.length > 0) {
-      container.appendChild(renderNotesGrid(entry.notes));
-    }
-
+    if (Array.isArray(entry.notes) && entry.notes.length > 0) container.appendChild(renderNotesGrid(entry.notes));
     if (Array.isArray(entry.items) && entry.items.length > 0) {
       const hasAnyCopyable = entry.items.some(i => i.copyable !== false);
       const cmdCard = el("div", "rust-card");
@@ -950,49 +943,37 @@ document.addEventListener("DOMContentLoaded", () => {
       cmdCard.appendChild(el("h3", "card-title", hasAnyCopyable ? "COMMANDS, TAGS & QUICK-COPY REFERENCE" : "KEY PARAMETERS & COMBAT NOTES"));
       const ul = el("ul", "code-list");
       entry.items.forEach(it => ul.appendChild(createCopyRowNode(it)));
-      cmdCard.appendChild(ul);
-      container.appendChild(cmdCard);
+      cmdCard.appendChild(ul); container.appendChild(cmdCard);
     }
-
-    if (Array.isArray(entry.bottomNotes) && entry.bottomNotes.length > 0) {
-      container.appendChild(renderNotesGrid(entry.bottomNotes));
-    }
+    if (Array.isArray(entry.bottomNotes) && entry.bottomNotes.length > 0) container.appendChild(renderNotesGrid(entry.bottomNotes));
   }
 
   function openDossier(entryId) {
     const entry = data.manualEntries.find(e => e.id === entryId);
     if (!entry || !overviewWrap || !detailWrap || !detailContent) return;
-
     overviewWrap.style.display = "none";
     detailWrap.style.display = "block";
-
     if (siblingPills) {
       siblingPills.innerHTML = "";
       data.manualEntries.forEach(e => {
-        const shortName = e.title.split("&")[0].split(",")[0].split("(")[0].trim().toUpperCase();
+        const shortName = e.title.split("&").at(0).split(",").at(0).split("(").at(0).trim().toUpperCase();
         const pill = el("button", `sib-pill${e.id === entry.id ? " active" : ""}`, shortName);
         pill.addEventListener("click", () => openDossier(e.id));
         siblingPills.appendChild(pill);
       });
     }
-
     populateDossierInto(detailContent, entry);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
-
-  // Embed Thermal Heat Guide directly below the Thermal Lab Simulator
   const embeddedThermalWrap = document.getElementById("embeddedThermalGuideWrap");
   const thermalEntry = data.manualEntries.find(e => e.id === "thermal-heat");
-  if (embeddedThermalWrap && thermalEntry) {
-    populateDossierInto(embeddedThermalWrap, thermalEntry);
-  }
+  if (embeddedThermalWrap && thermalEntry) populateDossierInto(embeddedThermalWrap, thermalEntry);
   backToManualBtn?.addEventListener("click", showManualOverview);
 
   function renderManual() {
     if (!manualContainer) return;
     const q = (manualSearch?.value || "").trim().toLowerCase();
     manualContainer.innerHTML = "";
-
     data.manualEntries
       .filter(entry => activeCat === "all" || entry.category === activeCat)
       .filter(entry => !q || entry.title.toLowerCase().includes(q) || entry.summary.toLowerCase().includes(q) ||
@@ -1004,20 +985,16 @@ document.addEventListener("DOMContentLoaded", () => {
         top.appendChild(el("span", "slide-tag", entry.code || "SYSTEM"));
         top.appendChild(el("h3", "", entry.title));
         top.appendChild(el("p", "", entry.summary));
-
         if (Array.isArray(entry.items) && entry.items.length > 0) {
           const ul = el("ul", "code-list");
           entry.items.slice(0, 2).forEach(it => ul.appendChild(createCopyRowNode(it)));
           top.appendChild(ul);
         }
-
         const openBtn = el("button", "open-dossier-btn");
         openBtn.appendChild(el("span", "", "OPEN FULL DOSSIER & INTERACTIVE TOOLS"));
         openBtn.appendChild(el("span", "", "→"));
         openBtn.addEventListener("click", () => openDossier(entry.id));
-
-        card.appendChild(top);
-        card.appendChild(openBtn);
+        card.appendChild(top); card.appendChild(openBtn);
         manualContainer.appendChild(card);
       });
   }
@@ -1025,9 +1002,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".sub-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".sub-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeCat = btn.dataset.cat;
-      renderManual();
+      btn.classList.add("active"); activeCat = btn.dataset.cat; renderManual();
     });
   });
   manualSearch?.addEventListener("input", renderManual);
@@ -1041,17 +1016,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const thead = el("thead");
     const trH = el("tr");
     headers.forEach(h => trH.appendChild(el("th", "", h)));
-    thead.appendChild(trH);
-    tbl.appendChild(thead);
-
+    thead.appendChild(trH); tbl.appendChild(thead);
     const tbody = el("tbody");
     rows.forEach(r => {
       const tr = el("tr");
       r.forEach((cell, i) => tr.appendChild(el("td", i >= 1 ? "mono" : "", cell)));
       tbody.appendChild(tr);
     });
-    tbl.appendChild(tbody);
-    wrap.appendChild(tbl);
+    tbl.appendChild(tbody); wrap.appendChild(tbl);
     return wrap;
   }
 
@@ -1059,7 +1031,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const box = document.getElementById(containerId);
     if (!box) return;
     box.innerHTML = "";
-    (items || []).forEach(b => {
+    (items || new Array()).forEach(b => {
       const k = el("div", "ls-kpi");
       k.appendChild(el("small", "", b.label));
       k.appendChild(el("strong", "", b.value));
@@ -1076,40 +1048,40 @@ document.addEventListener("DOMContentLoaded", () => {
     badge.textContent = isLive ? "UPLINK: LIVE CLOUDFLARE WORKER FEED" : (payload.statusLabel || "UPLINK: SAMPLE TELEMETRY");
     badge.style.color = isLive ? "var(--safe-green)" : "var(--rift-cyan)";
 
-    const headlines = payload.tickerHeadlines || [];
+    const headlines = payload.tickerHeadlines || new Array();
     if (headlines.length > 0 && tickerText) {
       let idx = 0;
-      tickerText.textContent = headlines[0];
+      tickerText.textContent = headlines.at(0);
       if (tickerTimer) clearInterval(tickerTimer);
       tickerTimer = setInterval(() => {
         idx = (idx + 1) % headlines.length;
-        tickerText.textContent = headlines[idx];
+        tickerText.textContent = headlines.at(idx);
       }, 6500);
     }
 
     renderKpiStrip("liveEventBanner", payload.eventBanner);
     renderKpiStrip("liveGlobalMetrics", payload.globalMetrics);
 
-    const tables = [
-      ["liveApexTableWrap", ["Rank", "Pilot", "Faction", "Apex Score", "Standing"], payload.apexTop10],
-      ["liveFactionTableWrap", ["Rank", "Faction", "Apex Score", "Roster"], payload.factionTop5],
-      ["liveKdTableWrap", ["Rank", "Pilot", "K / D Ratio", "Record"], payload.kdTop5],
-      ["liveGridDmgTableWrap", ["Rank", "Grid Name", "Commander", "Damage Dealt"], payload.gridDamageTop5],
-      ["liveOutlawTableWrap", ["Outlaw", "Threat Tier", "Warrant", "Radar Ping"], payload.outlawRows],
-      ["liveEconomyTableWrap", ["Track Circuit", "All-Time Record"], payload.economyRows]
-    ];
+    const tables = new Array(
+      new Array("liveApexTableWrap", new Array("Rank", "Pilot", "Faction", "Apex Score", "Standing"), payload.apexTop10),
+      new Array("liveFactionTableWrap", new Array("Rank", "Faction", "Apex Score", "Roster"), payload.factionTop5),
+      new Array("liveKdTableWrap", new Array("Rank", "Pilot", "K / D Ratio", "Record"), payload.kdTop5),
+      new Array("liveGridDmgTableWrap", new Array("Rank", "Grid Name", "Commander", "Damage Dealt"), payload.gridDamageTop5),
+      new Array("liveOutlawTableWrap", new Array("Outlaw", "Threat Tier", "Warrant", "Radar Ping"), payload.outlawRows),
+      new Array("liveEconomyTableWrap", new Array("Track Circuit", "All-Time Record"), payload.economyRows)
+    );
     tables.forEach(([id, hdrs, rows]) => {
       const target = document.getElementById(id);
       if (target) {
         target.innerHTML = "";
-        target.appendChild(buildSmallTable(hdrs, rows || []));
+        target.appendChild(buildSmallTable(hdrs, rows || new Array()));
       }
     });
 
     const wireList = document.getElementById("liveCommandWireList");
     if (wireList) {
       wireList.innerHTML = "";
-      (payload.commandWire || []).forEach(w => {
+      (payload.commandWire || new Array()).forEach(w => {
         wireList.appendChild(createCopyRowNode({ code: w.code, note: w.note, copyable: false }));
       });
     }
@@ -1125,7 +1097,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (json && json.apexTop10) renderLiveTelemetry(json, true);
       }
     } catch (_) {
-      // Keeps sample telemetry active until live endpoint is connected
     }
   }
 

@@ -8,29 +8,45 @@
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo-icon.png?v=1" />
+  <link rel="apple-touch-icon" href="assets/logo-icon.png?v=1" />
 </head>
 <body>
   <div class="dust-grain"></div>
 
-  <header class="top-nav">
+  <header class="top-nav" id="topNav">
     <div class="brand-lockup">
-      <span class="brand-badge">VANDAR // NET</span>
-      <span class="brand-title">CONVERGENCE</span>
+      <img src="assets/logo.png" alt="CONVERGENCE" class="brand-logo-img brand-logo-desktop" onerror="this.style.display='none'; document.getElementById('brandFallbackWrap').style.display='flex';" />
+      <img src="assets/logo-mobile.png" alt="CONVERGENCE" class="brand-logo-img brand-logo-mobile" onerror="this.style.display='none'; document.querySelector('.brand-logo-desktop').classList.add('force-show-mobile');" />
+      <div id="brandFallbackWrap" style="display: none; align-items: center; gap: 0.65rem;">
+        <span class="brand-badge">VANDAR // NET</span>
+        <span class="brand-title">CONVERGENCE</span>
+      </div>
     </div>
-    <nav class="nav-links" id="navLinks">
-      <button class="nav-btn active" data-tab="home">01 // FRONTIER</button>
-      <button class="nav-btn" data-tab="map">02 // ORYNDIS ATLAS</button>
-      <button class="nav-btn" data-tab="heat">03 // THERMAL LAB</button>
-      <button class="nav-btn" data-tab="manual">04 // FIELD MANUAL</button>
-      <button class="nav-btn" data-tab="live">05 // VANDAR LIVE</button>
-    </nav>
-    <div class="nav-actions">
-      <button class="copy-ip-btn" id="copyIpBtn" title="Copy Direct Connect Address">
-        <span class="pulse-dot"></span>
-        <span id="serverIpLabel">SERVER IP: PENDING</span>
-      </button>
+
+
+    <button type="button" class="mobile-menu-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="navDrawer">
+      <span id="mobileMenuLabel">MENU</span>
+      <span>☰</span>
+    </button>
+
+    <div class="nav-drawer" id="navDrawer">
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <button type="button" class="nav-btn active" data-tab="home">01 // FRONTIER</button>
+        <button type="button" class="nav-btn" data-tab="map">02 // ORYNDIS ATLAS</button>
+        <button type="button" class="nav-btn" data-tab="heat">03 // THERMAL LAB</button>
+        <button type="button" class="nav-btn" data-tab="manual">04 // FIELD MANUAL</button>
+        <button type="button" class="nav-btn" data-tab="live">05 // VANDAR LIVE</button>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="copy-ip-btn" id="copyIpBtn" title="Copy Direct Connect Address">
+          <span class="pulse-dot"></span>
+          <span id="serverIpLabel">SERVER IP: PENDING</span>
+        </button>
+      </div>
     </div>
   </header>
+
 
   <main id="tab-home" class="tab-panel active">
     <section class="hero-section">
